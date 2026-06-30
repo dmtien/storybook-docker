@@ -1,0 +1,19 @@
+services:
+  storybook:
+    build: .
+    ports:
+      - "6006:6006"
+    volumes:
+      # Named volume instead of a host bind mount — works the same whether
+      # Portainer is managing a local Docker socket or a remote/agent
+      # environment, and you don't need shell access to a specific host
+      # path to find the project files.
+      - storybook_app:/app
+    environment:
+      # See README for other supported values (vue3, angular, svelte, etc.)
+      - STORYBOOK_TYPE=react
+      - STORYBOOK_BUILDER=vite
+    restart: unless-stopped
+
+volumes:
+  storybook_app:
